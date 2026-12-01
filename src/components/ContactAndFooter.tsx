@@ -1,12 +1,20 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import { CONTACT_SERVICE_OPTIONS, OFFICES } from '../data/taarruniData';
+import { assetPath, CONTACT_SERVICE_OPTIONS, OFFICES } from '../data/taarruniData';
+import type { ExtraModalTab } from './Navbar';
+import { StaggeredRollingLabel } from './RollingText';
 
 interface ContactAndFooterProps {
   preselectedService: string;
+  onSelectServicePillar: (pillarId: string) => void;
+  onOpenExtraModal: (tab: ExtraModalTab) => void;
 }
 
-export default function ContactAndFooter({ preselectedService }: ContactAndFooterProps) {
+export default function ContactAndFooter({
+  preselectedService,
+  onSelectServicePillar,
+  onOpenExtraModal,
+}: ContactAndFooterProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -55,39 +63,39 @@ export default function ContactAndFooter({ preselectedService }: ContactAndFoote
 
   return (
     <>
-      {/* Editorial Light Lead-In Statement (Abox contact_section cadence) */}
-      <section className="bg-white py-20 md:py-28 border-t border-[#222222]/10">
+      {/* Editorial Light Lead-In Statement */}
+      <section className="bg-white py-20 md:py-28 border-t border-[#181C1F]/10">
         <div className="max-w-[1600px] mx-auto px-5 md:px-10 xl:px-[100px]">
           <p
-            className="font-display font-normal text-[#222222] leading-[1.15] tracking-[-0.02em] max-w-5xl text-balance"
+            className="font-display font-normal text-[#181C1F] leading-[1.15] tracking-[-0.02em] max-w-5xl text-balance"
             style={{ fontSize: 'clamp(2.25rem, 4.8vw, 4.75rem)' }}
           >
             Share your contact detail{' '}
-            <span className="text-[#222222]/45">
+            <span className="text-[#181C1F]/45">
               for Web Development, Digital Marketing, All India Branding, or Turnkey Interiors.
             </span>
           </p>
         </div>
       </section>
 
-      {/* Dark Architectural Contact Form (Abox form_section) */}
-      <section id="contact" className="bg-[#222222] text-[#EFEBE7] py-20 md:py-28">
+      {/* Dark Architectural Contact Form */}
+      <section id="contact" className="bg-[#181C1F] text-[#F7F4EF] py-20 md:py-28">
         <div className="max-w-[1600px] mx-auto px-5 md:px-10 xl:px-[100px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
             {/* Left column: Direct contact & offices */}
             <div className="lg:col-span-5 space-y-10">
               <div>
-                <p className="text-sm font-medium uppercase tracking-widest text-[#EFEBE7]/55 mb-3">
-                  Quick Contact
+                <p className="text-sm font-medium uppercase tracking-widest text-[#F7F4EF]/55 mb-3">
+                  Request Quote / Quick Contact
                 </p>
-                <h2 className="font-display text-3xl md:text-4xl font-medium text-[#EFEBE7] mb-4">
+                <h2 className="font-display text-3xl md:text-4xl font-medium text-[#F7F4EF] mb-4">
                   Let’s get in touch
                 </h2>
-                <p className="text-base text-[#EFEBE7]/70 leading-relaxed">
+                <p className="text-base text-[#F7F4EF]/70 leading-relaxed">
                   For Investment Opportunities or project inquiries, write to us at{' '}
                   <a
                     href="mailto:info@taarruni.com"
-                    className="text-[#EFEBE7] underline underline-offset-4 hover:text-[#417B5A] transition-colors"
+                    className="text-[#F7F4EF] underline underline-offset-4 hover:text-[#1E6B52] transition-colors"
                   >
                     info@taarruni.com
                   </a>
@@ -95,28 +103,28 @@ export default function ContactAndFooter({ preselectedService }: ContactAndFoote
                 </p>
               </div>
 
-              <div className="space-y-6 pt-4 border-t border-[#EFEBE7]/15">
+              <div className="space-y-6 pt-4 border-t border-[#F7F4EF]/15">
                 {OFFICES.map((office) => (
                   <div key={office.label} className="space-y-1.5">
-                    <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[#417B5A]">
+                    <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[#1E6B52]">
                       {office.label}
                     </h3>
-                    <p className="text-sm text-[#EFEBE7]/80 leading-relaxed">
+                    <p className="text-sm text-[#F7F4EF]/80 leading-relaxed">
                       {office.address}
                     </p>
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#EFEBE7]/65">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#F7F4EF]/65">
                       {office.phones.map((p) => (
                         <a
                           key={p}
                           href={`tel:${p.replace(/\s+/g, '')}`}
-                          className="hover:text-[#EFEBE7] transition-colors tabular-nums"
+                          className="hover:text-[#F7F4EF] transition-colors tabular-nums"
                         >
                           {p}
                         </a>
                       ))}
                       <a
                         href={`mailto:${office.email}`}
-                        className="hover:text-[#EFEBE7] transition-colors"
+                        className="hover:text-[#F7F4EF] transition-colors"
                       >
                         {office.email}
                       </a>
@@ -129,24 +137,24 @@ export default function ContactAndFooter({ preselectedService }: ContactAndFoote
             {/* Right column: Underline-bordered architectural form */}
             <div className="lg:col-span-7">
               {submitted ? (
-                <div className="border border-[#417B5A] bg-[#1a1a1a] p-8 md:p-12 space-y-5">
-                  <div className="flex items-center gap-3 text-[#417B5A]">
+                <div className="rounded-2xl border border-[#1E6B52] bg-[#101315] p-8 md:p-12 space-y-5">
+                  <div className="flex items-center gap-3 text-[#1E6B52]">
                     <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
-                    <span className="font-display text-xl font-medium text-[#EFEBE7]">
+                    <span className="font-display text-xl font-medium text-[#F7F4EF]">
                       Thank you — your inquiry has been recorded.
                     </span>
                   </div>
-                  <p className="text-base text-[#EFEBE7]/75 leading-relaxed">
+                  <p className="text-base text-[#F7F4EF]/75 leading-relaxed">
                     Our team at Taarruni Design Solutions will review your requirements for{' '}
-                    <span className="text-[#EFEBE7] font-medium">{service}</span> and respond via
+                    <span className="text-[#F7F4EF] font-medium">{service}</span> and respond via
                     email or phone. You may also reach our Bangalore head office directly at{' '}
-                    <span className="tabular-nums text-[#EFEBE7]">+91 80 26561646</span> or{' '}
-                    <span className="tabular-nums text-[#EFEBE7]">+91 98804 77344</span>.
+                    <span className="tabular-nums text-[#F7F4EF]">+91 80 26561646</span> or{' '}
+                    <span className="tabular-nums text-[#F7F4EF]">+91 98804 77344</span>.
                   </p>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="px-6 py-3 bg-[#417B5A] text-white text-sm font-medium hover:bg-[#35664a] transition-colors cursor-pointer"
+                    className="px-6 py-3 rounded-full bg-[#1E6B52] text-white text-sm font-medium hover:bg-[#154f3c] transition-colors cursor-pointer"
                   >
                     Send Another Inquiry
                   </button>
@@ -157,7 +165,7 @@ export default function ContactAndFooter({ preselectedService }: ContactAndFoote
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block text-xs uppercase tracking-widest text-[#EFEBE7]/55 mb-2"
+                        className="block text-xs uppercase tracking-widest text-[#F7F4EF]/55 mb-2"
                       >
                         Name *
                       </label>
@@ -170,17 +178,17 @@ export default function ContactAndFooter({ preselectedService }: ContactAndFoote
                           setErrors((prev) => ({ ...prev, name: '' }));
                         }}
                         placeholder="Your full name"
-                        className="w-full bg-transparent border-0 border-b border-[#EFEBE7]/25 pb-3 text-xl md:text-2xl font-light text-[#EFEBE7] placeholder:text-[#EFEBE7]/35 focus:border-[#EFEBE7] focus:outline-none transition-colors"
+                        className="w-full bg-transparent border-0 border-b border-[#F7F4EF]/25 pb-3 text-xl md:text-2xl font-light text-[#F7F4EF] placeholder:text-[#F7F4EF]/35 focus:border-[#F7F4EF] focus:outline-none transition-colors"
                       />
                       {errors.name && (
-                        <p className="mt-2 text-xs text-[#e07a6b]">{errors.name}</p>
+                        <p className="mt-2 text-xs text-[#eb7d72]">{errors.name}</p>
                       )}
                     </div>
 
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block text-xs uppercase tracking-widest text-[#EFEBE7]/55 mb-2"
+                        className="block text-xs uppercase tracking-widest text-[#F7F4EF]/55 mb-2"
                       >
                         Email *
                       </label>
@@ -193,10 +201,10 @@ export default function ContactAndFooter({ preselectedService }: ContactAndFoote
                           setErrors((prev) => ({ ...prev, email: '' }));
                         }}
                         placeholder="you@company.com"
-                        className="w-full bg-transparent border-0 border-b border-[#EFEBE7]/25 pb-3 text-xl md:text-2xl font-light text-[#EFEBE7] placeholder:text-[#EFEBE7]/35 focus:border-[#EFEBE7] focus:outline-none transition-colors"
+                        className="w-full bg-transparent border-0 border-b border-[#F7F4EF]/25 pb-3 text-xl md:text-2xl font-light text-[#F7F4EF] placeholder:text-[#F7F4EF]/35 focus:border-[#F7F4EF] focus:outline-none transition-colors"
                       />
                       {errors.email && (
-                        <p className="mt-2 text-xs text-[#e07a6b]">{errors.email}</p>
+                        <p className="mt-2 text-xs text-[#eb7d72]">{errors.email}</p>
                       )}
                     </div>
                   </div>
@@ -205,7 +213,7 @@ export default function ContactAndFooter({ preselectedService }: ContactAndFoote
                     <div>
                       <label
                         htmlFor="contact-phone"
-                        className="block text-xs uppercase tracking-widest text-[#EFEBE7]/55 mb-2"
+                        className="block text-xs uppercase tracking-widest text-[#F7F4EF]/55 mb-2"
                       >
                         Phone *
                       </label>
@@ -218,17 +226,17 @@ export default function ContactAndFooter({ preselectedService }: ContactAndFoote
                           setErrors((prev) => ({ ...prev, phone: '' }));
                         }}
                         placeholder="+91 98804 77344"
-                        className="w-full bg-transparent border-0 border-b border-[#EFEBE7]/25 pb-3 text-xl md:text-2xl font-light text-[#EFEBE7] placeholder:text-[#EFEBE7]/35 focus:border-[#EFEBE7] focus:outline-none transition-colors tabular-nums"
+                        className="w-full bg-transparent border-0 border-b border-[#F7F4EF]/25 pb-3 text-xl md:text-2xl font-light text-[#F7F4EF] placeholder:text-[#F7F4EF]/35 focus:border-[#F7F4EF] focus:outline-none transition-colors tabular-nums"
                       />
                       {errors.phone && (
-                        <p className="mt-2 text-xs text-[#e07a6b]">{errors.phone}</p>
+                        <p className="mt-2 text-xs text-[#eb7d72]">{errors.phone}</p>
                       )}
                     </div>
 
                     <div>
                       <label
                         htmlFor="contact-service"
-                        className="block text-xs uppercase tracking-widest text-[#EFEBE7]/55 mb-2"
+                        className="block text-xs uppercase tracking-widest text-[#F7F4EF]/55 mb-2"
                       >
                         Services
                       </label>
@@ -236,10 +244,10 @@ export default function ContactAndFooter({ preselectedService }: ContactAndFoote
                         id="contact-service"
                         value={service}
                         onChange={(e) => setService(e.target.value)}
-                        className="w-full bg-[#222222] border-0 border-b border-[#EFEBE7]/25 pb-3 text-xl md:text-2xl font-light text-[#EFEBE7] focus:border-[#EFEBE7] focus:outline-none transition-colors cursor-pointer"
+                        className="w-full bg-[#181C1F] border-0 border-b border-[#F7F4EF]/25 pb-3 text-xl md:text-2xl font-light text-[#F7F4EF] focus:border-[#F7F4EF] focus:outline-none transition-colors cursor-pointer"
                       >
                         {CONTACT_SERVICE_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt} className="bg-[#222222] text-[#EFEBE7]">
+                          <option key={opt} value={opt} className="bg-[#181C1F] text-[#F7F4EF]">
                             {opt}
                           </option>
                         ))}
@@ -250,7 +258,7 @@ export default function ContactAndFooter({ preselectedService }: ContactAndFoote
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="block text-xs uppercase tracking-widest text-[#EFEBE7]/55 mb-2"
+                      className="block text-xs uppercase tracking-widest text-[#F7F4EF]/55 mb-2"
                     >
                       Message *
                     </label>
@@ -263,19 +271,20 @@ export default function ContactAndFooter({ preselectedService }: ContactAndFoote
                         setErrors((prev) => ({ ...prev, message: '' }));
                       }}
                       placeholder="Tell us about your project requirements"
-                      className="w-full bg-transparent border-0 border-b border-[#EFEBE7]/25 pb-3 text-xl md:text-2xl font-light text-[#EFEBE7] placeholder:text-[#EFEBE7]/35 focus:border-[#EFEBE7] focus:outline-none transition-colors resize-none"
+                      className="w-full bg-transparent border-0 border-b border-[#F7F4EF]/25 pb-3 text-xl md:text-2xl font-light text-[#F7F4EF] placeholder:text-[#F7F4EF]/35 focus:border-[#F7F4EF] focus:outline-none transition-colors resize-none"
                     />
                     {errors.message && (
-                      <p className="mt-2 text-xs text-[#e07a6b]">{errors.message}</p>
+                      <p className="mt-2 text-xs text-[#eb7d72]">{errors.message}</p>
                     )}
                   </div>
 
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-3 px-8 py-4 bg-[#EFEBE7] text-[#222222] text-sm font-semibold uppercase tracking-wider hover:bg-[#417B5A] hover:text-white transition-colors duration-200 cursor-pointer"
+                      aria-label="Submit Request"
+                      className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#F7F4EF] text-[#181C1F] text-sm font-semibold uppercase tracking-wider hover:bg-[#1E6B52] hover:text-white transition-colors duration-200 cursor-pointer"
                     >
-                      Submit Request
+                      <StaggeredRollingLabel text="Submit Request" />
                       <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </div>
@@ -286,82 +295,116 @@ export default function ContactAndFooter({ preselectedService }: ContactAndFoote
         </div>
       </section>
 
-      {/* Quiet #131313 Footer with abox.agency stepped geometric emblem */}
-      <footer className="bg-[#131313] text-[#EFEBE7] py-16 md:py-20">
+      {/* Quiet #101315 Footer with complete working navigation & credentials */}
+      <footer className="bg-[#101315] text-[#F7F4EF] py-16 md:py-20">
         <div className="max-w-[1600px] mx-auto px-5 md:px-10 xl:px-[100px]">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-[#EFEBE7]/10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-[#F7F4EF]/10">
             {/* Brand + Stepped Geometric Block Motif */}
             <div className="md:col-span-4 flex flex-col justify-between gap-8">
               <div>
                 <a
                   href="#top"
-                  className="inline-block bg-white px-4 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#417B5A]"
+                  className="inline-block bg-white rounded-xl px-4 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E6B52]"
                 >
                   <img
-                    src="/src/assets/images/taarruni_logo.png"
+                    src={assetPath('images/taarruni_logo.png')}
                     alt="Taarruni Design Solutions"
                     className="h-9 w-auto object-contain"
                   />
                 </a>
-                <p className="mt-5 text-sm text-[#EFEBE7]/65 leading-relaxed max-w-sm">
+                <p className="mt-5 text-sm text-[#F7F4EF]/65 leading-relaxed max-w-sm">
                   Taarruni Design Solutions (TDS) is a leading Multimedia, web solutions provider
                   and SEM company in India. A one-stop Web solution for web development and
                   Internet Application Development.
                 </p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  <a
+                    href="http://discovery.ariba.com/profile/AN01045665902"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-full border border-[#F7F4EF]/15 text-[11px] font-medium text-[#F7F4EF]/80 hover:border-[#1E6B52] hover:text-white transition-colors"
+                  >
+                    Ariba Discovery Verified
+                  </a>
+                  <a
+                    href="https://www.nsrcel.org/start-up/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-full border border-[#F7F4EF]/15 text-[11px] font-medium text-[#F7F4EF]/80 hover:border-[#C4382B] hover:text-white transition-colors"
+                  >
+                    NSRCEL · IIM Bangalore
+                  </a>
+                </div>
               </div>
 
               <svg
                 aria-hidden="true"
-                width="108"
-                height="144"
+                width="96"
+                height="128"
                 viewBox="0 0 180 240"
                 fill="none"
-                className="opacity-70"
+                className="opacity-70 hidden md:block"
               >
                 <path
                   fillRule="evenodd"
                   clipRule="evenodd"
                   d="M0 0H60V60H0V0ZM120 120V60H60V120H0V180H60V120H120ZM180 180V120H120V180V240H180V180Z"
-                  fill="#222222"
+                  fill="#181C1F"
                 />
               </svg>
             </div>
 
-            {/* Services Links */}
+            {/* Services Links (Direct Modal Triggers) */}
             <div className="md:col-span-2">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#737270] mb-5">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#7d8489] mb-5">
                 Services
               </p>
-              <ul className="space-y-3 text-sm text-[#EFEBE7]/80">
+              <ul className="space-y-3 text-sm text-[#F7F4EF]/80">
                 <li>
-                  <a href="#services" className="hover:text-white transition-colors">
+                  <button
+                    type="button"
+                    onClick={() => onSelectServicePillar('marketing')}
+                    className="hover:text-white transition-colors cursor-pointer bg-transparent border-0 p-0 text-left"
+                  >
                     Marketing Solutions
-                  </a>
+                  </button>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-white transition-colors">
+                  <button
+                    type="button"
+                    onClick={() => onSelectServicePillar('it-solutions')}
+                    className="hover:text-white transition-colors cursor-pointer bg-transparent border-0 p-0 text-left"
+                  >
                     IT Solutions
-                  </a>
+                  </button>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-white transition-colors">
+                  <button
+                    type="button"
+                    onClick={() => onSelectServicePillar('all-india-branding')}
+                    className="hover:text-white transition-colors cursor-pointer bg-transparent border-0 p-0 text-left"
+                  >
                     All India Branding
-                  </a>
+                  </button>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-white transition-colors">
+                  <button
+                    type="button"
+                    onClick={() => onSelectServicePillar('architectural-civil')}
+                    className="hover:text-white transition-colors cursor-pointer bg-transparent border-0 p-0 text-left"
+                  >
                     Architectural & Civil
-                  </a>
+                  </button>
                 </li>
               </ul>
             </div>
 
-            {/* Quick Links */}
+            {/* Quick Links (100% Working) */}
             <div className="md:col-span-2">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#737270] mb-5">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#7d8489] mb-5">
                 Quick Links
               </p>
-              <ul className="space-y-3 text-sm text-[#EFEBE7]/80">
+              <ul className="space-y-3 text-sm text-[#F7F4EF]/80">
                 <li>
                   <a href="#top" className="hover:text-white transition-colors">
                     Home
@@ -383,34 +426,71 @@ export default function ContactAndFooter({ preselectedService }: ContactAndFoote
                   </a>
                 </li>
                 <li>
-                  <a href="#contact" className="hover:text-white transition-colors">
-                    Contact Us
-                  </a>
+                  <button
+                    type="button"
+                    onClick={() => onOpenExtraModal('process')}
+                    className="hover:text-white transition-colors cursor-pointer bg-transparent border-0 p-0 text-left"
+                  >
+                    Our Process
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onOpenExtraModal('careers')}
+                    className="hover:text-white transition-colors cursor-pointer bg-transparent border-0 p-0 text-left"
+                  >
+                    Careers
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onOpenExtraModal('blog')}
+                    className="hover:text-white transition-colors cursor-pointer bg-transparent border-0 p-0 text-left"
+                  >
+                    Blog & Insights
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onOpenExtraModal('privacy')}
+                    className="hover:text-white transition-colors cursor-pointer bg-transparent border-0 p-0 text-left"
+                  >
+                    Privacy Policy
+                  </button>
                 </li>
               </ul>
             </div>
 
             {/* Head Office & USA Office */}
             <div className="md:col-span-4 space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#737270]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#7d8489]">
                 Contact Us
               </p>
-              <div className="text-sm text-[#EFEBE7]/75 space-y-3">
+              <div className="text-sm text-[#F7F4EF]/75 space-y-3">
                 <p>
-                  <strong className="text-[#EFEBE7] font-medium">Head Office:</strong> Taarruni
+                  <strong className="text-[#F7F4EF] font-medium">Head Office:</strong> Taarruni
                   Design Solutions, No. 67/1-1, “PRAVARA”, H.B. Samaja Road, Basavanagudi,
                   Bangalore – 560004
                 </p>
                 <p>
-                  <strong className="text-[#EFEBE7] font-medium">USA Office:</strong> Taarruni,
+                  <strong className="text-[#F7F4EF] font-medium">USA Office:</strong> Taarruni,
                   C/o. Izen Ai Inc, 4556 Fernandez Street, Union City, CA 94587, USA
                 </p>
                 <p className="tabular-nums">
-                  <strong className="text-[#EFEBE7] font-medium">Phone:</strong> +91 80 26561646,
-                  +91 98804 77344
+                  <strong className="text-[#F7F4EF] font-medium">Phone:</strong>{' '}
+                  <a href="tel:+918026561646" className="hover:text-white">
+                    +91 80 26561646
+                  </a>
+                  ,{' '}
+                  <a href="tel:+919880477344" className="hover:text-white">
+                    +91 98804 77344
+                  </a>
                 </p>
                 <p>
-                  <strong className="text-[#EFEBE7] font-medium">Email:</strong>{' '}
+                  <strong className="text-[#F7F4EF] font-medium">Email:</strong>{' '}
                   <a
                     href="mailto:info@taarruni.com"
                     className="hover:text-white transition-colors underline underline-offset-4"
@@ -422,7 +502,7 @@ export default function ContactAndFooter({ preselectedService }: ContactAndFoote
             </div>
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#EFEBE7]/50">
+          <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#F7F4EF]/50">
             <p>Copyright © 2025 Taarruni Design Solutions. All rights reserved.</p>
             <p>Bangalore · Kolkata · California</p>
           </div>

@@ -1,3 +1,14 @@
+/**
+ * Resolves paths inside `src/assets/` respecting Vite's `BASE_URL` for root and subpath deployments.
+ */
+export const assetPath = (relativeFromAssets: string): string => {
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}src/assets/${relativeFromAssets.replace(/^\/+/, '')}`;
+};
+
+const clientLogo = (filename: string): string => assetPath(`images/clients/${filename}`);
+
 export interface SubService {
   title: string;
   summary: string;
@@ -15,6 +26,16 @@ export interface ServicePillar {
   subServices: SubService[];
 }
 
+export interface MegaMenuColumn {
+  title: string;
+  accentColor: string;
+  links: {
+    label: string;
+    pillarId: string;
+    subTitle?: string;
+  }[];
+}
+
 export interface PortfolioItem {
   id: string;
   title: string;
@@ -23,6 +44,12 @@ export interface PortfolioItem {
   description: string;
   image: string;
   isWide?: boolean;
+}
+
+export interface ClientBrand {
+  name: string;
+  logo: string;
+  featured?: boolean;
 }
 
 export interface Testimonial {
@@ -38,17 +65,118 @@ export interface OfficeLocation {
   email: string;
 }
 
+export interface ProcessStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface CareerOpening {
+  role: string;
+  positions: number;
+  summary: string;
+  emailSubject: string;
+}
+
+export interface BlogArticle {
+  title: string;
+  category: string;
+  summary: string;
+  highlights: string[];
+}
+
 export const HERO_SPECIALTIES = [
   'Marketing Solutions',
   'IT Solutions',
   'All India Branding',
 ] as const;
 
+export const MEGA_MENU_COLUMNS: MegaMenuColumn[] = [
+  {
+    title: 'Marketing Services',
+    accentColor: '#1E6B52',
+    links: [
+      {
+        label: 'Digital / Online Marketing',
+        pillarId: 'marketing',
+        subTitle: 'Digital / Online Marketing & SEO / SEM',
+      },
+      {
+        label: 'Traditional / Offline Marketing',
+        pillarId: 'marketing',
+        subTitle: 'Traditional / Offline Marketing & Print Media',
+      },
+      {
+        label: 'SEO & SEM Campaigns',
+        pillarId: 'marketing',
+        subTitle: 'Digital / Online Marketing & SEO / SEM',
+      },
+      {
+        label: 'Print Media & Brochures',
+        pillarId: 'marketing',
+        subTitle: 'Traditional / Offline Marketing & Print Media',
+      },
+    ],
+  },
+  {
+    title: 'All India Branding',
+    accentColor: '#C4382B',
+    links: [
+      {
+        label: 'Internal Signage',
+        pillarId: 'all-india-branding',
+        subTitle: 'Internal & External Signage',
+      },
+      {
+        label: 'External Signage',
+        pillarId: 'all-india-branding',
+        subTitle: 'Internal & External Signage',
+      },
+      {
+        label: 'Hoardings',
+        pillarId: 'all-india-branding',
+        subTitle: 'Hoardings & Outdoor Branding',
+      },
+      {
+        label: 'Outdoor Branding',
+        pillarId: 'all-india-branding',
+        subTitle: 'Hoardings & Outdoor Branding',
+      },
+    ],
+  },
+  {
+    title: 'IT & Architectural',
+    accentColor: '#1E6B52',
+    links: [
+      {
+        label: 'CMS Development',
+        pillarId: 'it-solutions',
+        subTitle: 'CMS Website Development',
+      },
+      {
+        label: 'E-Commerce Development',
+        pillarId: 'it-solutions',
+        subTitle: 'E-Commerce Website Development',
+      },
+      {
+        label: 'Software Consulting',
+        pillarId: 'it-solutions',
+        subTitle: 'Software Development & Consulting',
+      },
+      {
+        label: 'Architectural & Civil',
+        pillarId: 'architectural-civil',
+        subTitle: 'Turnkey Post-Construction & Space Design',
+      },
+    ],
+  },
+];
+
 export const TAARRUNI_ABOUT = {
   headline: 'Incorporated in 2005 at Bangalore, India.',
   lead: 'Taarruni Design Solutions (TDS) is a leading Multimedia, web solutions provider and SEM company delivering measurable 360° IT & marketing solutions.',
   paragraphs: [
-    'Incorporated way back in 2005, Taarruni presents itself as a prominent brand widely known for delivering an array of services in web designing, multimedia development services (2D/3D animation), web application development, Flash programming, E-Commerce programming services, SEO (Search Engine Optimization), SEM (Search Engine Marketing), and print media.',
+    'Incorporated way back in 2005, Taarruni presents itself as a prominent brand widely known for delivering an array of services in web designing, multimedia development services (2D/3D animation), web application development, interactive UI engineering, E-Commerce programming services, SEO (Search Engine Optimization), SEM (Search Engine Marketing), and print media.',
     'Our team of dedicated experts has over 50 man years of experience across Web designing, Web programming, Search Engine Optimization, Search Engine Marketing, and Print Media services including logo, business card, catalogue, and brochure design and printing.',
     'Services are provided under the aegis of experts trained from IIM Bangalore, IAMAI, and other premiere institutions. We serve international clients across the USA, UAE, Muscat, Russia, and the UK alongside Bangalore and pan-India locations.',
   ],
@@ -58,7 +186,128 @@ export const TAARRUNI_ABOUT = {
     { value: '100+', label: 'Pan-India Turnkey Projects' },
     { value: '20,000 sq ft', label: 'In-House Wood & Metal Setup' },
   ],
+  accordions: [
+    {
+      title: 'Company History',
+      body: 'Incorporated in 2005 at Bangalore, India, Taarruni Design Solutions built a strong track record across international and domestic markets. We follow strict conformity with international standards so every deliverable—from web platforms to pan-India signage—is fault-free and on schedule.',
+    },
+    {
+      title: 'Our Team & Leadership',
+      body: 'Guided by professionals trained from IIM Bangalore, IAMAI, and premier institutions, our specialists hold 50+ man years of experience serving MNCs, ad agencies, startups, and industrial brands—combining technical architecture with business clarity.',
+    },
+    {
+      title: 'What We Do',
+      body: 'We reject cookie-cutter templates. From initial discovery to launch and ongoing SEO/SEM or offline branding maintenance, we partner closely with clients in India, USA, UAE, Muscat, Russia, and the UK to deliver measurable outcomes below industry overhead.',
+    },
+  ],
 };
+
+export const PROCESS_STEPS: ProcessStep[] = [
+  {
+    step: '01',
+    title: 'Discovery & Requirement Audit',
+    description:
+      'We analyze your business objectives, audience, competitive landscape, and technical or physical site requirements across digital or pan-India branding touchpoints.',
+  },
+  {
+    step: '02',
+    title: 'Strategy & Information Architecture',
+    description:
+      'Our IIM-B & IAMAI-trained strategists structure sitemaps, conversion funnels, SEO keyword maps, or multi-city branding specifications.',
+  },
+  {
+    step: '03',
+    title: 'Creative Design & Prototyping',
+    description:
+      'Custom UI/UX, brand identity, print layouts, or 3D interior & facade concepts crafted without cookie-cutter templates.',
+  },
+  {
+    step: '04',
+    title: 'Engineering, Production & Execution',
+    description:
+      'Full-stack CMS/E-Commerce development, SEO/SEM activation, or precision signage and turnkey woodworking at our 20,000 sq ft facility.',
+  },
+  {
+    step: '05',
+    title: 'QA, Launch & Continuous Growth',
+    description:
+      'Cross-device testing, single-point pan-India handover, analytics tracking, and proactive maintenance to sustain measurable ROI.',
+  },
+];
+
+export const CAREER_OPENINGS: CareerOpening[] = [
+  {
+    role: 'UI Developer',
+    positions: 1,
+    summary:
+      'Craft responsive, high-performance web interfaces with modern HTML, CSS, JavaScript/React, and meticulous attention to typography and motion.',
+    emailSubject: 'UI Developer Position',
+  },
+  {
+    role: 'PHP / Full-Stack Developer',
+    positions: 1,
+    summary:
+      'Build scalable web applications, CMS workflows, and enterprise portals alongside founders and product engineering teams.',
+    emailSubject: 'PHP Developer Position',
+  },
+  {
+    role: 'Sales Executive',
+    positions: 2,
+    summary:
+      'Partner with enterprise and SMB clients across India to scope digital marketing, IT, and pan-India branding engagements.',
+    emailSubject: 'Sales Executive Position',
+  },
+  {
+    role: 'Events & Production Management',
+    positions: 1,
+    summary:
+      'Coordinate multi-city branding rollouts, signage fabrication schedules, and turnkey event production logistics.',
+    emailSubject: 'Events & Production Management',
+  },
+  {
+    role: 'Marketing Manager — Social Media',
+    positions: 1,
+    summary:
+      'Lead content calendars, paid social acquisition, SEO/SEM reporting, and campaign ROI across B2B and consumer accounts.',
+    emailSubject: 'Marketing Manager - Social Media',
+  },
+];
+
+export const BLOG_ARTICLES: BlogArticle[] = [
+  {
+    title: 'Digital Marketing Trends You Cannot Ignore',
+    category: 'Digital Marketing',
+    summary:
+      'How integrated SEO, high-intent landing pages, and regional brand consistency turn website traffic into qualified enterprise leads.',
+    highlights: [
+      'Align organic SEO with measurable SEM conversion funnels',
+      'Design mobile-first landing pages with fast load performance',
+      'Unify digital touchpoints with offline print and signage',
+    ],
+  },
+  {
+    title: 'Bringing Your Business Online Without Costly Mistakes',
+    category: 'Web & E-Commerce',
+    summary:
+      'Why choosing the right CMS architecture, payment gateway setup, and scalable hosting saves maintenance overhead over years.',
+    highlights: [
+      'Empower non-technical teams with clean CMS publishing',
+      'Integrate reliable domestic and international payment gateways',
+      'Build structured data and technical SEO from day one',
+    ],
+  },
+  {
+    title: 'Single-Vendor Execution for Pan-India Branding',
+    category: 'All India Branding',
+    summary:
+      'How centralized design adaptation and regional fabrication ensure identical brand quality across metros and tier-2 cities.',
+    highlights: [
+      'Consistent color accuracy across backlit, frontlit & SS signage',
+      'Reduced coordination friction with one accountable partner',
+      'End-to-end site audit, installation & maintenance',
+    ],
+  },
+];
 
 export const SERVICE_PILLARS: ServicePillar[] = [
   {
@@ -203,7 +452,7 @@ export const FEATURED_PORTFOLIO: PortfolioItem[] = [
     subtitle: 'adarshfoundation.org',
     description:
       'Custom web design and digital presence built for Adarsh Foundation, balancing clear information hierarchy with accessible user experience.',
-    image: '/src/assets/images/taarruni_web_showcase_1796106280661.jpg',
+    image: assetPath('images/taarruni_web_showcase_1796106280661.jpg'),
     isWide: true,
   },
   {
@@ -213,7 +462,7 @@ export const FEATURED_PORTFOLIO: PortfolioItem[] = [
     subtitle: 'Internal, External & Backlit Signage Execution',
     description:
       'Custom SS fabricated, acrylic letter-cut, backlit, and directional signage executed across India from a single design and production point.',
-    image: '/src/assets/images/taarruni_branding_signage_1796106280496.jpg',
+    image: assetPath('images/taarruni_branding_signage_1796106280496.jpg'),
   },
   {
     id: 'print-collateral',
@@ -222,7 +471,7 @@ export const FEATURED_PORTFOLIO: PortfolioItem[] = [
     subtitle: 'Newsletters, 3-Fold Flyers, Brochures & Tent Cards',
     description:
       'Print media identity systems including EMRI Newsletter Design, Sevakirana 3-Fold Flyer, Ananyaa International School Brochure, and Lincoln Catalogue.',
-    image: '/src/assets/images/taarruni_print_media_1796106281084.jpg',
+    image: assetPath('images/taarruni_print_media_1796106281084.jpg'),
   },
   {
     id: 'turnkey-interiors',
@@ -231,7 +480,7 @@ export const FEATURED_PORTFOLIO: PortfolioItem[] = [
     subtitle: 'Turnkey Facade, Space Design & Custom Furniture',
     description:
       'Specialty interiors, facade installation, and custom woodworking and metal furniture manufactured at our 20,000 sq ft facility.',
-    image: '/src/assets/images/taarruni_interior_design_1796106281349.jpg',
+    image: assetPath('images/taarruni_interior_design_1796106281349.jpg'),
   },
   {
     id: 'digital-sem',
@@ -240,48 +489,48 @@ export const FEATURED_PORTFOLIO: PortfolioItem[] = [
     subtitle: 'Amoolya, Maangalya, Manifest, Hamlin Harkins & RNSIT',
     description:
       'Integrated web engineering, CMS deployment, and search marketing campaigns supporting corporate, healthcare, and education clients.',
-    image: '/src/assets/images/taarruni_digital_marketing_1796106284508.jpg',
+    image: assetPath('images/taarruni_digital_marketing_1796106284508.jpg'),
   },
 ];
 
 export const FULL_PORTFOLIO_DIRECTORY: {
   category: 'Web Design' | 'Print Media' | 'Branding' | 'Interior Designing';
-  items: { name: string; detail: string }[];
+  items: { name: string; detail: string; url?: string }[];
 }[] = [
   {
     category: 'Web Design',
     items: [
-      { name: 'Adarsh', detail: 'adarshfoundation.org' },
-      { name: 'Akka-2014', detail: 'www.akkaonline.org/2014/' },
-      { name: 'Amartech', detail: 'amartech.org' },
-      { name: 'Amoolya', detail: 'amoolyasystems.com' },
-      { name: 'Anen', detail: 'anen.in' },
-      { name: 'Aarna Clinic', detail: 'aarnaclinic.com' },
-      { name: 'Bhoomika', detail: 'bhoomikahousing.net' },
-      { name: 'Bluesquareindia', detail: 'bluesquareindia.com' },
-      { name: 'Boardwise', detail: 'boardwise.biz' },
-      { name: 'Corporate Leisure', detail: 'corporateleisure.co.in' },
-      { name: 'Datron', detail: 'datron.co.in' },
-      { name: 'Deepthi Printers', detail: 'deepthiprinters.com' },
-      { name: 'Digimaron', detail: 'digimaron.com' },
-      { name: 'Diqutech', detail: 'diqutech.com' },
-      { name: 'Hamlin Harkins', detail: 'hamlinharkins.com' },
-      { name: 'Idagunji', detail: 'idagunji.org' },
-      { name: 'Jana House of Children', detail: 'janahouseofchildren.com' },
-      { name: 'Justlaw', detail: 'justlaw.co.in' },
-      { name: 'Laveena Engg', detail: 'laveenaengg.com' },
-      { name: 'Maangalya', detail: 'maangalyadevelopers.com' },
-      { name: 'Manifest', detail: 'manifestinvestments.co.in' },
-      { name: 'Medhapuc', detail: 'medhapuc.com' },
-      { name: 'Onam', detail: 'onamfragrances.com' },
-      { name: 'Passionfruit', detail: 'passionfruitclinic.com' },
-      { name: 'Reichenbacher', detail: 'reichenbacher.co.in' },
-      { name: 'RNSIT', detail: 'rnsitmba.ac.in' },
-      { name: 'Robert Weis', detail: 'robertweis.us' },
-      { name: 'RP Aromas', detail: 'rparomas.com' },
-      { name: 'Safetechin', detail: 'safetechin.com' },
-      { name: 'Siddhi Kabel', detail: 'siddhikabel.com' },
-      { name: 'Tanoti', detail: 'tanoti.co.in' },
+      { name: 'Adarsh', detail: 'adarshfoundation.org', url: 'https://adarshfoundation.org' },
+      { name: 'Akka-2014', detail: 'www.akkaonline.org/2014/', url: 'https://www.akkaonline.org/2014/' },
+      { name: 'Amartech', detail: 'amartech.org', url: 'https://amartech.org' },
+      { name: 'Amoolya', detail: 'amoolyasystems.com', url: 'https://amoolyasystems.com' },
+      { name: 'Anen', detail: 'anen.in', url: 'https://anen.in' },
+      { name: 'Aarna Clinic', detail: 'aarnaclinic.com', url: 'https://aarnaclinic.com' },
+      { name: 'Bhoomika', detail: 'bhoomikahousing.net', url: 'https://bhoomikahousing.net' },
+      { name: 'Bluesquareindia', detail: 'bluesquareindia.com', url: 'https://bluesquareindia.com' },
+      { name: 'Boardwise', detail: 'boardwise.biz', url: 'https://boardwise.biz' },
+      { name: 'Corporate Leisure', detail: 'corporateleisure.co.in', url: 'https://corporateleisure.co.in' },
+      { name: 'Datron', detail: 'datron.co.in', url: 'https://datron.co.in' },
+      { name: 'Deepthi Printers', detail: 'deepthiprinters.com', url: 'https://deepthiprinters.com' },
+      { name: 'Digimaron', detail: 'digimaron.com', url: 'https://digimaron.com' },
+      { name: 'Diqutech', detail: 'diqutech.com', url: 'https://diqutech.com' },
+      { name: 'Hamlin Harkins', detail: 'hamlinharkins.com', url: 'https://hamlinharkins.com' },
+      { name: 'Idagunji', detail: 'idagunji.org', url: 'https://idagunji.org' },
+      { name: 'Jana House of Children', detail: 'janahouseofchildren.com', url: 'https://janahouseofchildren.com' },
+      { name: 'Justlaw', detail: 'justlaw.co.in', url: 'https://justlaw.co.in' },
+      { name: 'Laveena Engg', detail: 'laveenaengg.com', url: 'https://laveenaengg.com' },
+      { name: 'Maangalya', detail: 'maangalyadevelopers.com', url: 'https://maangalyadevelopers.com' },
+      { name: 'Manifest', detail: 'manifestinvestments.co.in', url: 'https://manifestinvestments.co.in' },
+      { name: 'Medhapuc', detail: 'medhapuc.com', url: 'https://medhapuc.com' },
+      { name: 'Onam', detail: 'onamfragrances.com', url: 'https://onamfragrances.com' },
+      { name: 'Passionfruit', detail: 'passionfruitclinic.com', url: 'https://passionfruitclinic.com' },
+      { name: 'Reichenbacher', detail: 'reichenbacher.co.in', url: 'https://reichenbacher.co.in' },
+      { name: 'RNSIT', detail: 'rnsitmba.ac.in', url: 'https://rnsitmba.ac.in' },
+      { name: 'Robert Weis', detail: 'robertweis.us', url: 'https://robertweis.us' },
+      { name: 'RP Aromas', detail: 'rparomas.com', url: 'https://rparomas.com' },
+      { name: 'Safetechin', detail: 'safetechin.com', url: 'https://safetechin.com' },
+      { name: 'Siddhi Kabel', detail: 'siddhikabel.com', url: 'https://siddhikabel.com' },
+      { name: 'Tanoti', detail: 'tanoti.co.in', url: 'https://tanoti.co.in' },
     ],
   },
   {
@@ -292,6 +541,9 @@ export const FULL_PORTFOLIO_DIRECTORY: {
       { name: 'Brochure Design of Ananyaa International School', detail: 'Institutional Brochure' },
       { name: 'Tent Design of Ananyaa International School', detail: 'Display Print' },
       { name: 'Brochure Design of Lincoln', detail: 'Industrial Catalogue' },
+      { name: 'Ferns Estates & Resorts', detail: 'Brochure & Outdoor Hoarding' },
+      { name: 'Graco & Broadcom', detail: 'Corporate Product Collateral' },
+      { name: 'Unilever & Mapei', detail: 'Industrial Print Systems' },
     ],
   },
   {
@@ -313,83 +565,84 @@ export const FULL_PORTFOLIO_DIRECTORY: {
   },
 ];
 
-export const CLIENT_ROSTER: string[] = [
-  'Dell',
-  'KPMG',
-  'Unilever',
-  'MetLife',
-  'Havells',
-  'Henkel',
-  'Indian Bank',
-  'Vijaya Bank',
-  'Doosan',
-  'Graco',
-  'Lapp',
-  'Mapei',
-  'Nandini',
-  'Nexteer',
-  'Sabre Holdings',
-  'TNT',
-  'Adarsh Foundation',
-  'GVK',
-  'Ferns',
-  'Kern-Liebers',
-  'Lincoln',
-  'Mann',
-  'Reichenbacher',
-  'UCAM',
-  'Weir',
-  'Izen Ai',
-  'Hamlin Harkins',
-  'RNSIT',
-  'Acuity Pest Control',
-  'Akka',
-  'Amartech',
-  'Aneri Arts',
-  'Ankur',
-  'Anvi',
-  'Artbandhu',
-  'Ayurveda Sanctuary',
-  'Bhoomika',
-  'Blue Square',
-  'Boardwise',
-  'BSS',
-  'Corporate Leisure',
-  'Customkings',
-  'Datron',
-  'Dhyaan Foods',
-  'Diqutech',
-  'Disha',
-  'Docventures Pharma',
-  'Foodpath',
-  'Go-Activ',
-  'Idagunji',
-  'Jana',
-  'Laveena',
-  'Maangalya',
-  'Manifest',
-  'Monark IT',
-  'Nimble Machines',
-  'Onam',
-  'Passion Fruit',
-  'Paul',
-  'PM Consulting',
-  'RS Sanchike',
-  'Safetech',
-  'Sannidhi',
-  'Sevakirana',
-  'Siddhi Kabel',
-  'Supertech',
-  'Tanoti',
-  'Terraform',
-  'Thermet Solutions',
-  'Vaidyars',
-  'VCare Lab',
-  'Venturesoft Global',
-  'Vinayak Auxi Chem',
-  'Vinity Wine',
-  'Wildwood Spa',
-  'Yestates Global',
+export const CLIENT_ROSTER: ClientBrand[] = [
+  { name: 'Dell', logo: clientLogo('dell.jpg'), featured: true },
+  { name: 'KPMG', logo: clientLogo('kpmg.jpg'), featured: true },
+  { name: 'Unilever', logo: clientLogo('uniliver.jpg'), featured: true },
+  { name: 'MetLife', logo: clientLogo('metlife.jpg'), featured: true },
+  { name: 'Havells', logo: clientLogo('havells.jpg'), featured: true },
+  { name: 'Henkel', logo: clientLogo('henkel.jpg'), featured: true },
+  { name: 'Indian Bank', logo: clientLogo('indian-bank.jpg'), featured: true },
+  { name: 'Vijaya Bank', logo: clientLogo('vijaya-bank.jpg'), featured: true },
+  { name: 'Doosan', logo: clientLogo('doosan.jpg'), featured: true },
+  { name: 'Graco', logo: clientLogo('graco.jpg'), featured: true },
+  { name: 'HiKOKI', logo: clientLogo('hikoki.jpg'), featured: true },
+  { name: 'Lapp', logo: clientLogo('lapp.jpg'), featured: true },
+  { name: 'Mapei', logo: clientLogo('mapei.jpg'), featured: true },
+  { name: 'Nandini', logo: clientLogo('nandini.jpg'), featured: true },
+  { name: 'Nexteer', logo: clientLogo('nexteer.jpg'), featured: true },
+  { name: 'Sabre Holdings', logo: clientLogo('sabre-holdings.jpg'), featured: true },
+  { name: 'TNT', logo: clientLogo('tnt.jpg'), featured: true },
+  { name: 'GVK', logo: clientLogo('gvk.jpg'), featured: true },
+  { name: 'Adarsh Foundation', logo: clientLogo('adarsh.jpg'), featured: true },
+  { name: 'Ferns', logo: clientLogo('ferns.jpg'), featured: true },
+  { name: 'Kern-Liebers', logo: clientLogo('kern-liebers.jpg'), featured: true },
+  { name: 'Lincoln', logo: clientLogo('lincoln.jpg'), featured: true },
+  { name: 'Mann+Hummel', logo: clientLogo('mann.jpg'), featured: true },
+  { name: 'Weir', logo: clientLogo('weir.jpg'), featured: true },
+  { name: 'Reichenbacher', logo: clientLogo('reichenbacher.jpg') },
+  { name: 'UCAM', logo: clientLogo('ucam.jpg') },
+  { name: 'Izen Ai', logo: clientLogo('izen.jpg') },
+  { name: 'Hamlin Harkins', logo: clientLogo('hamlin-harkins.jpg') },
+  { name: 'RNSIT', logo: clientLogo('rns.jpg') },
+  { name: 'Acuity Pest Control', logo: clientLogo('acuity.jpg') },
+  { name: 'Akka', logo: clientLogo('akka.jpg') },
+  { name: 'Amartech', logo: clientLogo('amartech.jpg') },
+  { name: 'Aneri Arts', logo: clientLogo('aneri-arts.jpg') },
+  { name: 'Ankur', logo: clientLogo('ankur.jpg') },
+  { name: 'Anvi', logo: clientLogo('anvi.jpg') },
+  { name: 'Artbandhu', logo: clientLogo('artbandhu.jpg') },
+  { name: 'Ayurveda Sanctuary', logo: clientLogo('ayurveda-sanctuary.jpg') },
+  { name: 'Bhoomika', logo: clientLogo('bhoomika.jpg') },
+  { name: 'Blue Square', logo: clientLogo('blue-square.jpg') },
+  { name: 'Boardwise', logo: clientLogo('boardwise.jpg') },
+  { name: 'BSS', logo: clientLogo('bss.jpg') },
+  { name: 'Corporate Leisure', logo: clientLogo('corporate-lieseure.jpg') },
+  { name: 'Customkings', logo: clientLogo('customkings.jpg') },
+  { name: 'Datron', logo: clientLogo('datron.jpg') },
+  { name: 'Dhyaan Foods', logo: clientLogo('dhyaan-foods.jpg') },
+  { name: 'Diqutech', logo: clientLogo('diqutech.jpg') },
+  { name: 'Disha', logo: clientLogo('disha.jpg') },
+  { name: 'Docventures Pharma', logo: clientLogo('docventures-pharma.jpg') },
+  { name: 'Foodpath', logo: clientLogo('foodpath.jpg') },
+  { name: 'Go-Activ', logo: clientLogo('go-activ.jpg') },
+  { name: 'Idagunji', logo: clientLogo('idagunji.jpg') },
+  { name: 'Jana', logo: clientLogo('jana.jpg') },
+  { name: 'Laveena', logo: clientLogo('laveena.jpg') },
+  { name: 'Maangalya', logo: clientLogo('maangalya.jpg') },
+  { name: 'Manifest', logo: clientLogo('manifest.jpg') },
+  { name: 'Monark IT', logo: clientLogo('monark-it.jpg') },
+  { name: 'Nimble Machines', logo: clientLogo('nimble-machines.jpg') },
+  { name: 'Onam', logo: clientLogo('onam.jpg') },
+  { name: 'Passion Fruit', logo: clientLogo('passion-fruit.jpg') },
+  { name: 'Paul', logo: clientLogo('paul.jpg') },
+  { name: 'PM Consulting', logo: clientLogo('pm-consulting.jpg') },
+  { name: 'RS Sanchike', logo: clientLogo('rs-sanchike.jpg') },
+  { name: 'Safetech', logo: clientLogo('safetech.jpg') },
+  { name: 'Sannidhi', logo: clientLogo('sannidhi.jpg') },
+  { name: 'Sevakirana', logo: clientLogo('sevakirana.jpg') },
+  { name: 'Siddhi Kabel', logo: clientLogo('siddhi-kabel.jpg') },
+  { name: 'Supertech', logo: clientLogo('supertech.jpg') },
+  { name: 'Tanoti', logo: clientLogo('tanoti.jpg') },
+  { name: 'Terraform', logo: clientLogo('terraform.jpg') },
+  { name: 'Thermet Solutions', logo: clientLogo('thermet-solutions.jpg') },
+  { name: 'Vaidyars', logo: clientLogo('vaidyars.jpg') },
+  { name: 'VCare Lab', logo: clientLogo('vcare-lab.jpg') },
+  { name: 'Venturesoft Global', logo: clientLogo('venturesoft-global.jpg') },
+  { name: 'Vinayak Auxi Chem', logo: clientLogo('vinayak-auxi-chem.jpg') },
+  { name: 'Vinity Wine', logo: clientLogo('vinity-wine.jpg') },
+  { name: 'Wildwood Spa', logo: clientLogo('wildwood-spa.jpg') },
+  { name: 'Yestates Global', logo: clientLogo('yestates.jpg') },
 ];
 
 export const TESTIMONIALS: Testimonial[] = [
